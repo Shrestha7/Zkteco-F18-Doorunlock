@@ -14,13 +14,21 @@ from lib.zklib import ZKLib
 
 
 def load_config():
-    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
-    
+    if getattr(sys, 'frozen', False):
+        # Running inside EXE
+        exe_dir = os.path.dirname(sys.executable)
+    else:
+        # Running as .py script
+        exe_dir = os.path.dirname(os.path.abspath(__file__))
+
+    config_path = os.path.join(exe_dir, "config.json")
+
     if not os.path.exists(config_path):
-        raise FileNotFoundError("config.json not found!")
+        raise FileNotFoundError(f"config.json not found at: {config_path}")
 
     with open(config_path, "r") as f:
         return json.load(f)
+
 
 
 def main():
