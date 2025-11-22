@@ -45,4 +45,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-# pyinstaller --onefile --name DoorOpener --icon=door.ico --add-data "lib;lib" eXp.py
+# pyinstaller --onefile --windowed --name DoorOpener --icon=door.ico --add-data "lib;lib" eXp.py
